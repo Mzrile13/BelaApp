@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackButton } from "@/components/BackButton";
+import { RoundEntryTopBar } from "@/components/round-entry/RoundEntryTopBar";
 import { getNextDealer } from "@/lib/dealer";
 import { loadGameBundle } from "@/lib/gameData";
 import { getGameScore, getWinningTeam } from "@/lib/scoring";
@@ -13,7 +14,8 @@ export default async function NewRoundPage(props: PageProps<"/game/[id]/new-roun
   if (!bundle) notFound();
 
   const { game, rounds, players } = bundle;
-  const winnerTeam = getWinningTeam(getGameScore(rounds));
+  const score = getGameScore(rounds);
+  const winnerTeam = getWinningTeam(score);
 
   if (game.finishedAt || winnerTeam) {
     return (
@@ -38,7 +40,7 @@ export default async function NewRoundPage(props: PageProps<"/game/[id]/new-roun
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-2.5 px-3 pt-3 pb-4">
-      <BackButton fallbackHref={`/game/${params.id}`} />
+      <RoundEntryTopBar gameId={game.id} score={score} />
       <NewRoundPageClient game={game} players={players} dealerName={dealerName} />
     </main>
   );

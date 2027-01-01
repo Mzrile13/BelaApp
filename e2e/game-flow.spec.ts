@@ -39,6 +39,8 @@ test("partija od unosa ruke do ekrana pobjede", async ({ page }) => {
 
   // Ruka 2 kroz UI: Cvita (Tim B) zove, A dobije 40 → B 122 prolazi.
   await page.getByRole("link", { name: /unesi novu ruku/i }).click();
+  // Stanje partije vidi se i na unosu ruke, u redu s gumbom "Nazad".
+  await expect(page.getByText("Rezultat partije: Tim A 120 : 62 Tim B")).toBeInViewport();
   await enterRound(page, seeded, { callerIndex: 2, pointsA: "40" });
   await page.getByRole("button", { name: "Spremi ruku" }).click();
   await page.waitForURL(`**/game/${gameId}`);

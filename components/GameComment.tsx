@@ -73,7 +73,7 @@ export function GameComment({
         rows={3}
         autoFocus
         placeholder="Kratki opis partije…"
-        className="mt-2 w-full resize-none rounded-xl border border-white/12 bg-well/60 p-3 text-sm text-ink"
+        className="mt-2 w-full resize-none rounded-xl border border-white/12 bg-well/60 p-3 text-ink"
       />
       <div className="mt-1 text-right text-[11px] text-dim">
         {draft.length}/{MAX_LENGTH}

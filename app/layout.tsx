@@ -34,6 +34,12 @@ export const viewport: Viewport = {
   // Boja adresne trake na mobitelu — inače bijela traka iznad tamne aplikacije.
   themeColor: "#082f24",
   colorScheme: "dark",
+  // Bez zumiranja prstima, kao u instaliranoj aplikaciji. iOS Safari ovo
+  // ignorira, pa isto radi i `touch-action` na <html> (globals.css).
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
   // Sadržaj ide ispod notcha/home-indikatora; donja navigacija sama dodaje razmak.
   viewportFit: "cover",
 };

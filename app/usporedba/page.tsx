@@ -56,7 +56,7 @@ export default async function ComparePage(props: PageProps<"/usporedba">) {
   const h2h = a && b && !same ? computeHeadToHead(a.playerId, b.playerId, ratingData.scoredGames) : null;
 
   const selectClass =
-    "w-full rounded-[12px] border border-subtle/25 bg-well/50 px-3 py-2.5 text-[14px] font-semibold text-heading";
+    "w-full rounded-[12px] border border-subtle/25 bg-well/50 px-3 py-2.5 font-semibold text-heading";
 
   return (
     <main className="mx-auto w-full max-w-3xl p-4 pb-20">

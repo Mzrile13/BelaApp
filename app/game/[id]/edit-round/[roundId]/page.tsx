@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
-import { BackButton } from "@/components/BackButton";
+import { RoundEntryTopBar } from "@/components/round-entry/RoundEntryTopBar";
 import { getDealerForRound } from "@/lib/dealer";
 import { loadGameBundle } from "@/lib/gameData";
+import { getGameScore } from "@/lib/scoring";
 import { requireAccountId } from "@/lib/session";
 import { EditRoundPageClient } from "./EditRoundPageClient";
 
@@ -22,7 +23,7 @@ export default async function EditRoundPage(
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-2.5 px-3 pt-3 pb-4">
-      <BackButton fallbackHref={`/game/${params.id}`} />
+      <RoundEntryTopBar gameId={game.id} score={getGameScore(rounds)} />
       <EditRoundPageClient
         game={game}
         players={players}

@@ -68,7 +68,7 @@ interface HistoryListProps {
 }
 
 const CONTROL_CLASS =
-  "h-[38px] w-full rounded-[10px] border border-white/12 bg-well/60 px-3 py-2 text-[13px] text-ink disabled:opacity-50";
+  "h-[38px] w-full rounded-[10px] border border-white/12 bg-well/60 px-3 py-1 text-ink disabled:opacity-50";
 // Safari (iOS) daje <input type="date"> ugrađenu minimalnu širinu koja ignorira
 // w-full, pa polje izlazi iz stupca i prekrije susjedno. `date-input` (globals.css)
 // skida nativni izgled; min-w-0 i fiksna visina ga izjednače s izbornicima.

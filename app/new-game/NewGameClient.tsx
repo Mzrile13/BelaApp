@@ -697,7 +697,7 @@ export function NewGameClient({ initialData }: { initialData: NewGameInitialData
                   value={groupQuery}
                   onChange={(event) => setGroupQuery(event.target.value)}
                   placeholder="Traži grupu…"
-                  className="min-w-0 flex-1 border-none bg-transparent py-[9px] text-[13px] font-medium text-ink outline-none"
+                  className="min-w-0 flex-1 border-none bg-transparent py-[9px] font-medium text-ink outline-none"
                 />
                 {groupQuery.trim().length > 0 ? (
                   <button
@@ -749,7 +749,7 @@ export function NewGameClient({ initialData }: { initialData: NewGameInitialData
                       }
                     }}
                     placeholder="Naziv grupe"
-                    className="w-full rounded-[10px] px-[10px] py-2 text-[13px] font-semibold text-ink outline-none"
+                    className="w-full rounded-[10px] px-[10px] py-2 font-semibold text-ink outline-none"
                     style={{
                       background: "rgba(6,20,16,.55)",
                       border: "1px solid rgba(169,194,179,.24)",
@@ -829,7 +829,7 @@ export function NewGameClient({ initialData }: { initialData: NewGameInitialData
                         if (event.key === "Escape") setRenaming(false);
                       }}
                       onBlur={() => void confirmRename()}
-                      className="flex-1 rounded-[9px] px-[9px] py-[6px] text-sm font-bold text-ink outline-none"
+                      className="min-w-0 flex-1 rounded-[9px] px-[9px] py-[6px] font-bold text-ink outline-none"
                       style={{
                         background: "rgba(6,20,16,.55)",
                         border: "1px solid rgba(201,217,160,.5)",
@@ -990,10 +990,10 @@ export function NewGameClient({ initialData }: { initialData: NewGameInitialData
                         if (event.key === "Enter") onAddEnter();
                         if (event.key === "Escape") setAddFocused(false);
                       }}
-                      placeholder="Dodaj igrača — traži ili upiši novog"
+                      placeholder="Traži ili dodaj igrača"
                       autoCapitalize="none"
                       autoCorrect="off"
-                      className="min-w-0 flex-1 border-none bg-transparent py-[9px] text-[13px] font-medium text-ink outline-none"
+                      className="min-w-0 flex-1 border-none bg-transparent py-[9px] font-medium text-ink outline-none"
                     />
                     {creatingPlayer || addingToGroup ? (
                       <span className="mr-2 text-[11px] font-semibold text-muted">…</span>

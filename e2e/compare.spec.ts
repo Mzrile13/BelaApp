@@ -22,11 +22,11 @@ test("usporedba dva igrača pokazuje međusobni omjer", async ({ page }) => {
   await expect(page.getByRole("row", { name: /Partija/ })).toBeVisible();
 
   await page.goto(`/usporedba?a=${ana.username}&b=${bruno.username}`);
-  await expect(page.getByText("2 pobjeda u 2 partija (100%)")).toBeVisible();
+  await expect(page.getByText("2 pobjede u 2 partije (100%)")).toBeVisible();
 
   // Graf na profilu i sezona
   await page.goto(`/players/${ana.username}`);
-  await expect(page.getByRole("img", { name: /Rejting kroz 2 partija/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Rejting kroz 2 partije/ })).toBeVisible();
   await page.goto("/sezona");
   await expect(page.getByText("Poredak sezone")).toBeVisible();
 });

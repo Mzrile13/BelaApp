@@ -100,6 +100,8 @@
  */
 html {
   height: 100%;
+  /* Samo skrolanje: bez zumiranja prstima i dvostrukim dodirom (vidi layout.tsx). */
+  touch-action: pan-x pan-y;
 }
 
 @media (display-mode: standalone) {
@@ -204,6 +206,16 @@ a {
 .no-scrollbar::-webkit-scrollbar {
   width: 0;
   height: 0;
+}
+
+/*
+ * iOS Safari zumira ekran kad se fokusira polje s tekstom manjim od 16px.
+ * Namjerno izvan @layera, da ga Tailwind klase (text-sm...) ne mogu smanjiti.
+ */
+input,
+select,
+textarea {
+  font-size: 16px;
 }
 
 /* Polje za datum iste veličine kao ostali izbornici (vidi HistoryList). */
